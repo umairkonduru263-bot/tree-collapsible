@@ -1,0 +1,181 @@
+.tree-view-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: var(--sans);
+}
+
+.tree-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.control-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.control-button {
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.control-button:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.tree-view {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  max-height: 600px;
+  overflow-y: auto;
+  outline: none;
+}
+
+.tree-node {
+  position: relative;
+}
+
+.tree-node-content {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s;
+  min-height: 32px;
+}
+
+.tree-node-content:hover {
+  background: var(--accent-bg);
+}
+
+.tree-node-content:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.tree-node-content.selected {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.tree-node-content.highlighted {
+  background: #fff3cd;
+  border-left: 3px solid #ffc107;
+}
+
+.toggle-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 4px;
+  margin-right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 2px;
+  color: var(--text);
+  transition: background-color 0.2s;
+}
+
+.toggle-button:hover {
+  background: var(--border);
+}
+
+.toggle-button:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.toggle-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toggle-icon {
+  font-size: 10px;
+  line-height: 1;
+}
+
+.loading-spinner {
+  font-size: 12px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.node-icon {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+.node-name {
+  flex: 1;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tree-node-children {
+  border-left: 1px solid var(--border);
+  margin-left: 12px;
+}
+
+/* Scrollbar styling */
+.tree-view::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tree-view::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+.tree-view::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.tree-view::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-border);
+}
+
+/* Dark mode adjustments */
+@media (prefers-color-scheme: dark) {
+  .tree-node-content.highlighted {
+    background: rgba(255, 193, 7, 0.1);
+    border-left-color: #ffc107;
+  }
+}
